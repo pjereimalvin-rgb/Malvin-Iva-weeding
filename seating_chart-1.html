@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Seating Chart - Malvin & Iva</title>
+<style>
+body { font-family: Arial, sans-serif; padding: 20px; }
+input { padding: 10px; width: 80%; font-size: 16px; }
+.result { margin-top: 20px; font-size: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+<h2>Gjej Tavolinën Tënde</h2>
+<p>Shkruaj mbiemrin:</p>
+<input type="text" id="search" onkeyup="findTable()" placeholder="Pjetri, Bega, Hoxha...">
+<div class="result" id="result"></div>
+
+<script>
+const data = [
+  { emri: "Malvin", mbiemri: "Pjetri", tavolina: 5 },
+  { emri: "Arta", mbiemri: "Bega", tavolina: 7 },
+  { emri: "Iva", mbiemri: "Hoxha", tavolina: 10 }
+];
+
+function findTable() {
+  let q = document.getElementById("search").value.toLowerCase();
+  let r = data.find(x => x.mbiemri.toLowerCase() === q);
+  if (r) {
+    document.getElementById("result").innerHTML =
+      r.emri + " " + r.mbiemri + " — Tavolina " + r.tavolina;
+  } else {
+    document.getElementById("result").innerHTML = "";
+  }
+}
+</script>
+</body>
+</html>
